@@ -4,6 +4,7 @@ import LessonsView from './components/LessonsView';
 import PracticeView from './components/PracticeView';
 import SanctuaryDock from './components/SanctuaryDock';
 import VocabularyView from './components/VocabularyView';
+import ZaloFloatingButton from './components/ZaloFloatingButton';
 import { getThemeById, getVocabById, getVocabByTheme } from './data/curriculum';
 import { StudyProgress, ThemeId, VocabItem } from './types/curriculum';
 import { playJadeChime, speakMandarin } from './utils/audio';
@@ -316,6 +317,9 @@ export default function App() {
           )}
         </main>
       )}
+
+      {/* Floating bottom-right Zalo chat button for student-teacher messaging */}
+      <ZaloFloatingButton />
     </div>
   );
 }
