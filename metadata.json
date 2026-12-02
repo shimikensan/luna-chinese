@@ -1,0 +1,8 @@
+{
+  "name": "LUNA Hán Ngữ",
+  "description": "Ứng dụng tự học tiếng Trung phong cách xanh Ngọc Bích kết hợp không gian học tập 3D tương tác, bài học theo chủ đề và kho từ vựng thông dụng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
