@@ -18,6 +18,7 @@ import { PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, use
 import { LESSON_THEMES, TONE_META, VOCABULARY, getVocabByTheme } from '../data/curriculum';
 import { StudyProgress, ThemeId, ToneNumber, VocabItem } from '../types/curriculum';
 import { playJadeChime, speakMandarin } from '../utils/audio';
+import SiteFooter from './SiteFooter';
 
 type PracticeMode = 'flashcards' | 'tones' | 'writing';
 
@@ -751,6 +752,7 @@ export default function PracticeView({
             </div>
           </div>
         )}
+        <SiteFooter />
       </div>
     </div>
   );

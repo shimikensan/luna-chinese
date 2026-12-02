@@ -14,6 +14,7 @@ import { LESSON_THEMES, getThemeById } from '../data/curriculum';
 import { ThemeId, VocabItem } from '../types/curriculum';
 import { playJadeChime, speakMandarin } from '../utils/audio';
 import { CameraPreset, LightingMood } from './JadeSanctuary3D';
+import SiteFooter from './SiteFooter';
 
 interface SanctuaryDockProps {
   activeThemeId: ThemeId;
@@ -68,7 +69,7 @@ export default function SanctuaryDock({
   }, [onToggleCollapse]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex flex-col items-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-2.5 z-20 flex flex-col items-center px-3">
       {/* Attached collapse / expand toggle tab */}
       <button
         type="button"
@@ -80,12 +81,8 @@ export default function SanctuaryDock({
       </button>
 
       {/* Unified bottom horizontal dock (solid rgba surface, zero backdrop-filter over WebGL) */}
-      <div
-        className={`pointer-events-auto w-full max-w-[940px] border border-[#59B89D]/30 bg-[#081916]/95 px-4 py-3 text-[#ECF7F3] shadow-2xl transition-transform duration-200 ${
-          collapsed ? 'translate-y-[140%] pointer-events-none opacity-0' : 'translate-y-0 opacity-100'
-        }`}
-        style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-      >
+      {!collapsed && (
+        <div className="pointer-events-auto w-full max-w-[940px] border border-[#59B89D]/30 bg-[#081916]/95 px-4 py-3 text-[#ECF7F3] shadow-2xl">
         {/* Top Row: Featured Word on 3D Jade Stele + View/Lighting Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#59B89D]/20 pb-2.5">
           {/* Active Word & Audio Controls */}
@@ -236,8 +233,11 @@ export default function SanctuaryDock({
               </button>
             );
           })}
+          </div>
         </div>
-      </div>
+      )}
+
+      <SiteFooter variant={lightingMood === 'morning' ? 'sanctuary-morning' : 'sanctuary-evening'} />
     </div>
   );
 }

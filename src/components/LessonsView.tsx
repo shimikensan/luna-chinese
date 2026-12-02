@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LESSON_THEMES, TONE_META, getThemeById, getVocabByTheme } from '../data/curriculum';
 import { StudyProgress, ThemeId, VocabItem } from '../types/curriculum';
 import { playJadeChime, speakMandarin, stopMandarinSpeech } from '../utils/audio';
+import SiteFooter from './SiteFooter';
 
 type LessonStep = 'vocab' | 'dialogue' | 'grammar' | 'quiz';
 
@@ -818,6 +819,7 @@ export default function LessonsView({
             </div>
           </section>
         </div>
+        <SiteFooter />
       </div>
     </div>
   );

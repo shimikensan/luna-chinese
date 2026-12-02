@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { LESSON_THEMES, TONE_META, VOCABULARY, getThemeById } from '../data/curriculum';
 import { StudyProgress, ThemeId, VocabItem } from '../types/curriculum';
 import { playJadeChime, speakMandarin } from '../utils/audio';
+import SiteFooter from './SiteFooter';
 
 interface VocabularyViewProps {
   progress: StudyProgress;
@@ -382,6 +383,7 @@ export default function VocabularyView({
             })}
           </div>
         )}
+        <SiteFooter />
       </div>
     </div>
   );
